@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "Labh Pancham Gujarati",
+    "language": "gu",
+    "description": "Festive Gujarati greeting reel for Labh Pancham"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "background": "#0C1E7D"
+  },
+  "safeZone": {
+    "top": 250,
+    "bottom": 250,
+    "left": 50,
+    "right": 50
+  },
+  "fonts": [
+    {
+      "family": "Noto Sans Gujarati",
+      "weight": 900,
+      "style": "normal"
+    }
+  ],
+  "audio": [
+    {
+      "id": "vo",
+      "src": "src/schema/examples/assets/voiceover.wav",
+      "start": 0,
+      "volume": 1,
+      "fadeInSeconds": 0.2,
+      "fadeOutSeconds": 0.3
+    }
+  ],
+  "assets": {
+    "person": {
+      "type": "image",
+      "src": "src/schema/examples/assets/person.png"
+    }
+  },
+  "layers": [
+    {
+      "id": "bg-gradient",
+      "type": "gradientBackground",
+      "gradientType": "radial",
+      "angle": 180,
+      "stops": [
+        { "offset": 0, "color": "#1A3BA8" },
+        { "offset": 0.6, "color": "#0C1E7D" },
+        { "offset": 1, "color": "#060E3E" }
+      ],
+      "animated": false
+    },
+    {
+      "id": "bg-mandala",
+      "type": "mandala",
+      "x": "50%",
+      "y": 680,
+      "anchor": "center",
+      "size": 800,
+      "opacity": 0.15,
+      "rotationSpeed": 8,
+      "colors": ["#FFD700", "#FFFFFF33"]
+    },
+    {
+      "id": "top-toran",
+      "type": "toran",
+      "x": "50%",
+      "y": 0,
+      "anchor": "topCenter",
+      "drapeHeight": 70,
+      "flowerColors": ["#FF8C00", "#FFD700", "#228B22"]
+    },
+    {
+      "id": "sparkles",
+      "type": "sparkles",
+      "seed": 101,
+      "count": 20,
+      "size": 18,
+      "colors": ["#FFD700", "#FFFFFF", "#FFE082"]
+    },
+    {
+      "id": "leader-cutout",
+      "type": "cutoutPhoto",
+      "src": "src/schema/examples/assets/person.png",
+      "x": "50%",
+      "y": 1400,
+      "anchor": "bottomCenter",
+      "width": 600,
+      "height": 750,
+      "zIndex": 10,
+      "outline": {
+        "color": "#FFD700",
+        "width": 4
+      },
+      "glow": {
+        "color": "#FFD70044",
+        "blur": 25,
+        "spread": 0
+      },
+      "shadow": {
+        "x": 0,
+        "y": 12,
+        "blur": 30,
+        "color": "#00000088"
+      },
+      "edgeFade": {
+        "direction": "bottom",
+        "size": 140
+      },
+      "animation": {
+        "in": {
+          "preset": "slideIn",
+          "direction": "up",
+          "distance": 150,
+          "at": 0.1,
+          "duration": 0.6,
+          "easing": "easeOutBack"
+        }
+      }
+    },
+    {
+      "id": "footer-card",
+      "type": "card",
+      "x": "50%",
+      "y": 1780,
+      "anchor": "center",
+      "width": 980,
+      "height": 180,
+      "zIndex": 20,
+      "backgroundColor": "rgba(10, 20, 60, 0.75)",
+      "borderRadius": 24,
+      "border": {
+        "color": "#FFD70088",
+        "width": 2
+      },
+      "shadow": {
+        "x": 0,
+        "y": 10,
+        "blur": 25,
+        "color": "#00000099"
+      },
+      "padding": 20,
+      "elements": [
+        {
+          "id": "footer-name",
+          "type": "text",
+          "text": "શ્રી રાજેશભાઈ પટેલ",
+          "x": "50%",
+          "y": 50,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 48,
+            "fontWeight": 900,
+            "color": "#FFD700",
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 3,
+              "blur": 6,
+              "color": "#000000"
+            }
+          }
+        },
+        {
+          "id": "footer-chip",
+          "type": "chip",
+          "text": "કોર્પોરેટર, સુરત, વોર્ડ નંબર ૧૨",
+          "x": "50%",
+          "y": 120,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 28,
+            "fontWeight": 700,
+            "backgroundColor": "#FFD70022",
+            "textColor": "#FFFFFF",
+            "borderColor": "#FFD70066",
+            "borderWidth": 1,
+            "borderRadius": 20,
+            "paddingX": 24,
+            "paddingY": 6
+          }
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 1.7,
+      "elements": [
+        {
+          "id": "s1-tag",
+          "type": "chip",
+          "text": "શુભ પર્વ",
+          "x": "50%",
+          "y": 320,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "backgroundColor": "#FF8C00",
+            "textColor": "#FFFFFF",
+            "borderRadius": 25,
+            "paddingX": 30,
+            "paddingY": 10
+          },
+          "animation": {
+            "in": {
+              "preset": "fadeIn",
+              "at": 0.1,
+              "duration": 0.3
+            }
+          }
+        },
+        {
+          "id": "headline-s1",
+          "type": "text",
+          "text": "લાભ પાંચમ",
+          "x": "50%",
+          "y": 480,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 140,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "gradient": {
+              "colors": ["#FFF59D", "#FFD700", "#FFA000"],
+              "angle": 90
+            },
+            "shadow": {
+              "x": 0,
+              "y": 8,
+              "blur": 16,
+              "color": "#780014"
+            },
+            "maxWidth": 950,
+            "align": "center"
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.8,
+              "at": 0.15,
+              "duration": 0.45,
+              "easing": "easeOutBack"
+            }
+          }
+        },
+        {
+          "id": "subtext-s1",
+          "type": "text",
+          "text": "ના પાવન પર્વની હાર્દિક શુભકામનાઓ",
+          "x": "50%",
+          "y": 620,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 46,
+            "fontWeight": 700,
+            "color": "#FFFFFF",
+            "shadow": {
+              "x": 0,
+              "y": 4,
+              "blur": 8,
+              "color": "#000000"
+            },
+            "maxWidth": 900,
+            "align": "center"
+          },
+          "animation": {
+            "in": {
+              "preset": "slideIn",
+              "direction": "up",
+              "distance": 80,
+              "at": 0.4,
+              "duration": 0.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "start": 1.7,
+      "end": 3.5,
+      "elements": [
+        {
+          "id": "headline-s2",
+          "type": "text",
+          "text": "શુભ લાભ",
+          "x": "50%",
+          "y": 440,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 120,
+            "fontWeight": 900,
+            "color": "#FFD700",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "color": "#780014"
+            },
+            "align": "center"
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 0.05,
+              "duration": 0.4
+            }
+          }
+        },
+        {
+          "id": "blessing-text",
+          "type": "text",
+          "text": "સૌના જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ આવે એવી પ્રાર્થના",
+          "x": "50%",
+          "y": 610,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 48,
+            "fontWeight": 700,
+            "color": "#FFFFFF",
+            "shadow": {
+              "x": 0,
+              "y": 4,
+              "blur": 10,
+              "color": "#000000"
+            },
+            "maxWidth": 880,
+            "align": "center",
+            "lineHeight": 1.4
+          },
+          "animation": {
+            "in": {
+              "preset": "typewriter",
+              "at": 0.15,
+              "duration": 0.9
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transitions": {
+    "default": {
+      "type": "cut",
+      "duration": 0.3
+    }
+  },
+  "output": {
+    "format": "mp4",
+    "quality": "high",
+    "fadeInSeconds": 0.25,
+    "fadeOutSeconds": 0.35
+  }
+}

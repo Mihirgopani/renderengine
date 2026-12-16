@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "Summer Sale Promo",
+    "language": "en",
+    "description": "Modern product promotion reel"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "background": "#0F172A"
+  },
+  "safeZone": {
+    "top": 250,
+    "bottom": 250,
+    "left": 50,
+    "right": 50
+  },
+  "fonts": [
+    {
+      "family": "Poppins",
+      "weight": 900
+    }
+  ],
+  "audio": [
+    {
+      "id": "promo-audio",
+      "src": "src/schema/examples/assets/voiceover.wav",
+      "start": 0,
+      "volume": 0.9
+    }
+  ],
+  "layers": [
+    {
+      "id": "bg-gradient",
+      "type": "gradientBackground",
+      "gradientType": "linear",
+      "angle": 135,
+      "stops": [
+        { "offset": 0, "color": "#0F172A" },
+        { "offset": 0.5, "color": "#1E293B" },
+        { "offset": 1, "color": "#0284C7" }
+      ]
+    },
+    {
+      "id": "confetti",
+      "type": "confetti",
+      "seed": 88,
+      "count": 50,
+      "speed": 1.2,
+      "colors": ["#38BDF8", "#F43F5E", "#FBBF24", "#34D399"]
+    },
+    {
+      "id": "diagonal-accent",
+      "type": "diagonalPanel",
+      "x": "50%",
+      "y": 960,
+      "anchor": "center",
+      "color": "rgba(2, 132, 199, 0.2)",
+      "angle": -15,
+      "panelWidth": 1400,
+      "panelHeight": 500,
+      "stripeColor": "#38BDF8",
+      "stripeWidth": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "start": 0.0,
+      "end": 1.8,
+      "elements": [
+        {
+          "id": "badge",
+          "type": "chip",
+          "text": "EXCLUSIVE OFFER",
+          "x": "50%",
+          "y": 380,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Poppins",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "backgroundColor": "#F43F5E",
+            "textColor": "#FFFFFF",
+            "borderRadius": 24,
+            "paddingX": 32,
+            "paddingY": 10
+          },
+          "animation": {
+            "in": { "preset": "pop", "duration": 0.4 }
+          }
+        },
+        {
+          "id": "main-heading",
+          "type": "text",
+          "text": "MEGA SALE",
+          "x": "50%",
+          "y": 550,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Poppins",
+            "fontSize": 150,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "gradient": {
+              "colors": ["#FFFFFF", "#38BDF8", "#0284C7"],
+              "angle": 90
+            },
+            "shadow": { "x": 0, "y": 8, "blur": 24, "color": "#00000088" },
+            "align": "center"
+          },
+          "animation": {
+            "in": { "preset": "scaleIn", "from": 0.5, "duration": 0.45, "easing": "easeOutBack" }
+          }
+        },
+        {
+          "id": "discount",
+          "type": "text",
+          "text": "UP TO 50% OFF",
+          "x": "50%",
+          "y": 700,
+          "anchor": "center",
+          "style": {
+            "fontFamily": "Poppins",
+            "fontSize": 72,
+            "fontWeight": 900,
+            "color": "#FBBF24",
+            "shadow": { "x": 0, "y": 4, "blur": 12, "color": "#000000" }
+          },
+          "animation": {
+            "in": { "preset": "slideIn", "direction": "up", "distance": 80, "duration": 0.4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "start": 1.8,
+      "end": 3.5,
+      "elements": [
+        {
+          "id": "cta-card",
+          "type": "card",
+          "x": "50%",
+          "y": 600,
+          "anchor": "center",
+          "width": 900,
+          "height": 340,
+          "backgroundColor": "rgba(255, 255, 255, 0.1)",
+          "borderRadius": 30,
+          "border": { "color": "rgba(255, 255, 255, 0.2)", "width": 2 },
+          "elements": [
+            {
+              "id": "cta-header",
+              "type": "text",
+              "text": "LIMITED TIME ONLY",
+              "x": "50%",
+              "y": 80,
+              "anchor": "center",
+              "style": {
+                "fontFamily": "Poppins",
+                "fontSize": 44,
+                "fontWeight": 700,
+                "color": "#94A3B8"
+              }
+            },
+            {
+              "id": "cta-button",
+              "type": "chip",
+              "text": "SHOP NOW ->",
+              "x": "50%",
+              "y": 180,
+              "anchor": "center",
+              "style": {
+                "fontFamily": "Poppins",
+                "fontSize": 48,
+                "fontWeight": 900,
+                "backgroundColor": "#38BDF8",
+                "textColor": "#0F172A",
+                "borderRadius": 30,
+                "paddingX": 48,
+                "paddingY": 16
+              },
+              "animation": {
+                "loop": { "preset": "pulse", "amplitude": 0.08, "frequency": 2 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

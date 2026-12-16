@@ -1,0 +1,379 @@
+{
+  "info": {
+    "name": "Reel Render Engine API",
+    "description": "Ready-to-use Postman Collection for the local Reel Render Engine API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8085",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "test-key-123",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Discovery",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "health"
+              ]
+            },
+            "description": "Check liveness and active queue state (no authentication required)."
+          }
+        },
+        {
+          "name": "List Registered Fonts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/fonts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "fonts"
+              ]
+            },
+            "description": "Lists registered fonts (Noto Sans Gujarati, Noto Sans Devanagari, Poppins, Rozha One) with supported scripts."
+          }
+        },
+        {
+          "name": "Component Catalogue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/components",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "components"
+              ]
+            },
+            "description": "Machine-readable catalogue of available components, effects, properties and defaults for LLM prompt construction."
+          }
+        },
+        {
+          "name": "JSON Schema (ReelSpec)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "schema"
+              ]
+            },
+            "description": "JSON Schema for structured LLM outputs and schema validation."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Validation & Previews",
+      "item": [
+        {
+          "name": "Validate Scene Graph (No Render)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemaVersion\": 1,\n  \"meta\": {\n    \"title\": \"Labh Pancham Gujarati\",\n    \"language\": \"gu\",\n    \"description\": \"Festive Gujarati greeting reel for Labh Pancham\"\n  },\n  \"canvas\": {\n    \"width\": 1080,\n    \"height\": 1920,\n    \"fps\": 30,\n    \"background\": \"#0C1E7D\"\n  },\n  \"safeZone\": {\n    \"top\": 250,\n    \"bottom\": 250,\n    \"left\": 50,\n    \"right\": 50\n  },\n  \"fonts\": [\n    {\n      \"family\": \"Noto Sans Gujarati\",\n      \"weight\": 900,\n      \"style\": \"normal\"\n    }\n  ],\n  \"audio\": [\n    {\n      \"id\": \"vo\",\n      \"src\": \"src/schema/examples/assets/voiceover.wav\",\n      \"start\": 0,\n      \"volume\": 1,\n      \"fadeInSeconds\": 0.2,\n      \"fadeOutSeconds\": 0.3\n    }\n  ],\n  \"assets\": {\n    \"person\": {\n      \"type\": \"image\",\n      \"src\": \"src/schema/examples/assets/person.png\"\n    }\n  },\n  \"layers\": [\n    {\n      \"id\": \"bg-gradient\",\n      \"type\": \"gradientBackground\",\n      \"gradientType\": \"radial\",\n      \"angle\": 180,\n      \"stops\": [\n        {\n          \"offset\": 0,\n          \"color\": \"#1A3BA8\"\n        },\n        {\n          \"offset\": 0.6,\n          \"color\": \"#0C1E7D\"\n        },\n        {\n          \"offset\": 1,\n          \"color\": \"#060E3E\"\n        }\n      ],\n      \"animated\": false\n    },\n    {\n      \"id\": \"bg-mandala\",\n      \"type\": \"mandala\",\n      \"x\": \"50%\",\n      \"y\": 680,\n      \"anchor\": \"center\",\n      \"size\": 800,\n      \"opacity\": 0.15,\n      \"rotationSpeed\": 8,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FFFFFF33\"\n      ]\n    },\n    {\n      \"id\": \"top-toran\",\n      \"type\": \"toran\",\n      \"x\": \"50%\",\n      \"y\": 0,\n      \"anchor\": \"topCenter\",\n      \"drapeHeight\": 70,\n      \"flowerColors\": [\n        \"#FF8C00\",\n        \"#FFD700\",\n        \"#228B22\"\n      ]\n    },\n    {\n      \"id\": \"sparkles\",\n      \"type\": \"sparkles\",\n      \"seed\": 101,\n      \"count\": 20,\n      \"size\": 18,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FFFFFF\",\n        \"#FFE082\"\n      ]\n    },\n    {\n      \"id\": \"leader-cutout\",\n      \"type\": \"cutoutPhoto\",\n      \"src\": \"src/schema/examples/assets/person.png\",\n      \"x\": \"50%\",\n      \"y\": 1400,\n      \"anchor\": \"bottomCenter\",\n      \"width\": 600,\n      \"height\": 750,\n      \"zIndex\": 10,\n      \"outline\": {\n        \"color\": \"#FFD700\",\n        \"width\": 4\n      },\n      \"glow\": {\n        \"color\": \"#FFD70044\",\n        \"blur\": 25,\n        \"spread\": 0\n      },\n      \"shadow\": {\n        \"x\": 0,\n        \"y\": 12,\n        \"blur\": 30,\n        \"color\": \"#00000088\"\n      },\n      \"edgeFade\": {\n        \"direction\": \"bottom\",\n        \"size\": 140\n      },\n      \"animation\": {\n        \"in\": {\n          \"preset\": \"slideIn\",\n          \"direction\": \"up\",\n          \"distance\": 150,\n          \"at\": 0.1,\n          \"duration\": 0.6,\n          \"easing\": \"easeOutBack\"\n        }\n      }\n    },\n    {\n      \"id\": \"footer-card\",\n      \"type\": \"card\",\n      \"x\": \"50%\",\n      \"y\": 1780,\n      \"anchor\": \"center\",\n      \"width\": 980,\n      \"height\": 180,\n      \"zIndex\": 20,\n      \"backgroundColor\": \"rgba(10, 20, 60, 0.75)\",\n      \"borderRadius\": 24,\n      \"border\": {\n        \"color\": \"#FFD70088\",\n        \"width\": 2\n      },\n      \"shadow\": {\n        \"x\": 0,\n        \"y\": 10,\n        \"blur\": 25,\n        \"color\": \"#00000099\"\n      },\n      \"padding\": 20,\n      \"elements\": [\n        {\n          \"id\": \"footer-name\",\n          \"type\": \"text\",\n          \"text\": \"શ્રી રાજેશભાઈ પટેલ\",\n          \"x\": \"50%\",\n          \"y\": 50,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 48,\n            \"fontWeight\": 900,\n            \"color\": \"#FFD700\",\n            \"align\": \"center\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 3,\n              \"blur\": 6,\n              \"color\": \"#000000\"\n            }\n          }\n        },\n        {\n          \"id\": \"footer-chip\",\n          \"type\": \"chip\",\n          \"text\": \"કોર્પોરેટર, સુરત, વોર્ડ નંબર ૧૨\",\n          \"x\": \"50%\",\n          \"y\": 120,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 28,\n            \"fontWeight\": 700,\n            \"backgroundColor\": \"#FFD70022\",\n            \"textColor\": \"#FFFFFF\",\n            \"borderColor\": \"#FFD70066\",\n            \"borderWidth\": 1,\n            \"borderRadius\": 20,\n            \"paddingX\": 24,\n            \"paddingY\": 6\n          }\n        }\n      ]\n    }\n  ],\n  \"scenes\": [\n    {\n      \"id\": \"s1\",\n      \"start\": 0,\n      \"end\": 1.7,\n      \"elements\": [\n        {\n          \"id\": \"s1-tag\",\n          \"type\": \"chip\",\n          \"text\": \"શુભ પર્વ\",\n          \"x\": \"50%\",\n          \"y\": 320,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 32,\n            \"fontWeight\": 700,\n            \"backgroundColor\": \"#FF8C00\",\n            \"textColor\": \"#FFFFFF\",\n            \"borderRadius\": 25,\n            \"paddingX\": 30,\n            \"paddingY\": 10\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"fadeIn\",\n              \"at\": 0.1,\n              \"duration\": 0.3\n            }\n          }\n        },\n        {\n          \"id\": \"headline-s1\",\n          \"type\": \"text\",\n          \"text\": \"લાભ પાંચમ\",\n          \"x\": \"50%\",\n          \"y\": 480,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 140,\n            \"fontWeight\": 900,\n            \"color\": \"#FFFFFF\",\n            \"gradient\": {\n              \"colors\": [\n                \"#FFF59D\",\n                \"#FFD700\",\n                \"#FFA000\"\n              ],\n              \"angle\": 90\n            },\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 8,\n              \"blur\": 16,\n              \"color\": \"#780014\"\n            },\n            \"maxWidth\": 950,\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"scaleIn\",\n              \"from\": 1.8,\n              \"at\": 0.15,\n              \"duration\": 0.45,\n              \"easing\": \"easeOutBack\"\n            }\n          }\n        },\n        {\n          \"id\": \"subtext-s1\",\n          \"type\": \"text\",\n          \"text\": \"ના પાવન પર્વની હાર્દિક શુભકામનાઓ\",\n          \"x\": \"50%\",\n          \"y\": 620,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 46,\n            \"fontWeight\": 700,\n            \"color\": \"#FFFFFF\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 8,\n              \"color\": \"#000000\"\n            },\n            \"maxWidth\": 900,\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"slideIn\",\n              \"direction\": \"up\",\n              \"distance\": 80,\n              \"at\": 0.4,\n              \"duration\": 0.4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"start\": 1.7,\n      \"end\": 3.5,\n      \"elements\": [\n        {\n          \"id\": \"headline-s2\",\n          \"type\": \"text\",\n          \"text\": \"શુભ લાભ\",\n          \"x\": \"50%\",\n          \"y\": 440,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 120,\n            \"fontWeight\": 900,\n            \"color\": \"#FFD700\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 6,\n              \"blur\": 14,\n              \"color\": \"#780014\"\n            },\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"pop\",\n              \"at\": 0.05,\n              \"duration\": 0.4\n            }\n          }\n        },\n        {\n          \"id\": \"blessing-text\",\n          \"type\": \"text\",\n          \"text\": \"સૌના જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ આવે એવી પ્રાર્થના\",\n          \"x\": \"50%\",\n          \"y\": 610,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 48,\n            \"fontWeight\": 700,\n            \"color\": \"#FFFFFF\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 10,\n              \"color\": \"#000000\"\n            },\n            \"maxWidth\": 880,\n            \"align\": \"center\",\n            \"lineHeight\": 1.4\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"typewriter\",\n              \"at\": 0.15,\n              \"duration\": 0.9\n            }\n          }\n        }\n      ]\n    }\n  ],\n  \"transitions\": {\n    \"default\": {\n      \"type\": \"cut\",\n      \"duration\": 0.3\n    }\n  },\n  \"output\": {\n    \"format\": \"mp4\",\n    \"quality\": \"high\",\n    \"fadeInSeconds\": 0.25,\n    \"fadeOutSeconds\": 0.35\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "validate"
+              ]
+            },
+            "description": "Validates schema and runs preflight checks (safe zones, text overflow, overlap, color contrast) without rendering."
+          }
+        },
+        {
+          "name": "Preview Still Frame (PNG)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"frame\": 30,\n  \"json\": {\n    \"schemaVersion\": 1,\n    \"meta\": {\n      \"title\": \"Labh Pancham Gujarati\",\n      \"language\": \"gu\",\n      \"description\": \"Festive Gujarati greeting reel for Labh Pancham\"\n    },\n    \"canvas\": {\n      \"width\": 1080,\n      \"height\": 1920,\n      \"fps\": 30,\n      \"background\": \"#0C1E7D\"\n    },\n    \"safeZone\": {\n      \"top\": 250,\n      \"bottom\": 250,\n      \"left\": 50,\n      \"right\": 50\n    },\n    \"fonts\": [\n      {\n        \"family\": \"Noto Sans Gujarati\",\n        \"weight\": 900,\n        \"style\": \"normal\"\n      }\n    ],\n    \"audio\": [\n      {\n        \"id\": \"vo\",\n        \"src\": \"src/schema/examples/assets/voiceover.wav\",\n        \"start\": 0,\n        \"volume\": 1,\n        \"fadeInSeconds\": 0.2,\n        \"fadeOutSeconds\": 0.3\n      }\n    ],\n    \"assets\": {\n      \"person\": {\n        \"type\": \"image\",\n        \"src\": \"src/schema/examples/assets/person.png\"\n      }\n    },\n    \"layers\": [\n      {\n        \"id\": \"bg-gradient\",\n        \"type\": \"gradientBackground\",\n        \"gradientType\": \"radial\",\n        \"angle\": 180,\n        \"stops\": [\n          {\n            \"offset\": 0,\n            \"color\": \"#1A3BA8\"\n          },\n          {\n            \"offset\": 0.6,\n            \"color\": \"#0C1E7D\"\n          },\n          {\n            \"offset\": 1,\n            \"color\": \"#060E3E\"\n          }\n        ],\n        \"animated\": false\n      },\n      {\n        \"id\": \"bg-mandala\",\n        \"type\": \"mandala\",\n        \"x\": \"50%\",\n        \"y\": 680,\n        \"anchor\": \"center\",\n        \"size\": 800,\n        \"opacity\": 0.15,\n        \"rotationSpeed\": 8,\n        \"colors\": [\n          \"#FFD700\",\n          \"#FFFFFF33\"\n        ]\n      },\n      {\n        \"id\": \"top-toran\",\n        \"type\": \"toran\",\n        \"x\": \"50%\",\n        \"y\": 0,\n        \"anchor\": \"topCenter\",\n        \"drapeHeight\": 70,\n        \"flowerColors\": [\n          \"#FF8C00\",\n          \"#FFD700\",\n          \"#228B22\"\n        ]\n      },\n      {\n        \"id\": \"sparkles\",\n        \"type\": \"sparkles\",\n        \"seed\": 101,\n        \"count\": 20,\n        \"size\": 18,\n        \"colors\": [\n          \"#FFD700\",\n          \"#FFFFFF\",\n          \"#FFE082\"\n        ]\n      },\n      {\n        \"id\": \"leader-cutout\",\n        \"type\": \"cutoutPhoto\",\n        \"src\": \"src/schema/examples/assets/person.png\",\n        \"x\": \"50%\",\n        \"y\": 1400,\n        \"anchor\": \"bottomCenter\",\n        \"width\": 600,\n        \"height\": 750,\n        \"zIndex\": 10,\n        \"outline\": {\n          \"color\": \"#FFD700\",\n          \"width\": 4\n        },\n        \"glow\": {\n          \"color\": \"#FFD70044\",\n          \"blur\": 25,\n          \"spread\": 0\n        },\n        \"shadow\": {\n          \"x\": 0,\n          \"y\": 12,\n          \"blur\": 30,\n          \"color\": \"#00000088\"\n        },\n        \"edgeFade\": {\n          \"direction\": \"bottom\",\n          \"size\": 140\n        },\n        \"animation\": {\n          \"in\": {\n            \"preset\": \"slideIn\",\n            \"direction\": \"up\",\n            \"distance\": 150,\n            \"at\": 0.1,\n            \"duration\": 0.6,\n            \"easing\": \"easeOutBack\"\n          }\n        }\n      },\n      {\n        \"id\": \"footer-card\",\n        \"type\": \"card\",\n        \"x\": \"50%\",\n        \"y\": 1780,\n        \"anchor\": \"center\",\n        \"width\": 980,\n        \"height\": 180,\n        \"zIndex\": 20,\n        \"backgroundColor\": \"rgba(10, 20, 60, 0.75)\",\n        \"borderRadius\": 24,\n        \"border\": {\n          \"color\": \"#FFD70088\",\n          \"width\": 2\n        },\n        \"shadow\": {\n          \"x\": 0,\n          \"y\": 10,\n          \"blur\": 25,\n          \"color\": \"#00000099\"\n        },\n        \"padding\": 20,\n        \"elements\": [\n          {\n            \"id\": \"footer-name\",\n            \"type\": \"text\",\n            \"text\": \"શ્રી રાજેશભાઈ પટેલ\",\n            \"x\": \"50%\",\n            \"y\": 50,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 48,\n              \"fontWeight\": 900,\n              \"color\": \"#FFD700\",\n              \"align\": \"center\",\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 3,\n                \"blur\": 6,\n                \"color\": \"#000000\"\n              }\n            }\n          },\n          {\n            \"id\": \"footer-chip\",\n            \"type\": \"chip\",\n            \"text\": \"કોર્પોરેટર, સુરત, વોર્ડ નંબર ૧૨\",\n            \"x\": \"50%\",\n            \"y\": 120,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 28,\n              \"fontWeight\": 700,\n              \"backgroundColor\": \"#FFD70022\",\n              \"textColor\": \"#FFFFFF\",\n              \"borderColor\": \"#FFD70066\",\n              \"borderWidth\": 1,\n              \"borderRadius\": 20,\n              \"paddingX\": 24,\n              \"paddingY\": 6\n            }\n          }\n        ]\n      }\n    ],\n    \"scenes\": [\n      {\n        \"id\": \"s1\",\n        \"start\": 0,\n        \"end\": 1.7,\n        \"elements\": [\n          {\n            \"id\": \"s1-tag\",\n            \"type\": \"chip\",\n            \"text\": \"શુભ પર્વ\",\n            \"x\": \"50%\",\n            \"y\": 320,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 32,\n              \"fontWeight\": 700,\n              \"backgroundColor\": \"#FF8C00\",\n              \"textColor\": \"#FFFFFF\",\n              \"borderRadius\": 25,\n              \"paddingX\": 30,\n              \"paddingY\": 10\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"fadeIn\",\n                \"at\": 0.1,\n                \"duration\": 0.3\n              }\n            }\n          },\n          {\n            \"id\": \"headline-s1\",\n            \"type\": \"text\",\n            \"text\": \"લાભ પાંચમ\",\n            \"x\": \"50%\",\n            \"y\": 480,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 140,\n              \"fontWeight\": 900,\n              \"color\": \"#FFFFFF\",\n              \"gradient\": {\n                \"colors\": [\n                  \"#FFF59D\",\n                  \"#FFD700\",\n                  \"#FFA000\"\n                ],\n                \"angle\": 90\n              },\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 8,\n                \"blur\": 16,\n                \"color\": \"#780014\"\n              },\n              \"maxWidth\": 950,\n              \"align\": \"center\"\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"scaleIn\",\n                \"from\": 1.8,\n                \"at\": 0.15,\n                \"duration\": 0.45,\n                \"easing\": \"easeOutBack\"\n              }\n            }\n          },\n          {\n            \"id\": \"subtext-s1\",\n            \"type\": \"text\",\n            \"text\": \"ના પાવન પર્વની હાર્દિક શુભકામનાઓ\",\n            \"x\": \"50%\",\n            \"y\": 620,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 46,\n              \"fontWeight\": 700,\n              \"color\": \"#FFFFFF\",\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 4,\n                \"blur\": 8,\n                \"color\": \"#000000\"\n              },\n              \"maxWidth\": 900,\n              \"align\": \"center\"\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"slideIn\",\n                \"direction\": \"up\",\n                \"distance\": 80,\n                \"at\": 0.4,\n                \"duration\": 0.4\n              }\n            }\n          }\n        ]\n      },\n      {\n        \"id\": \"s2\",\n        \"start\": 1.7,\n        \"end\": 3.5,\n        \"elements\": [\n          {\n            \"id\": \"headline-s2\",\n            \"type\": \"text\",\n            \"text\": \"શુભ લાભ\",\n            \"x\": \"50%\",\n            \"y\": 440,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 120,\n              \"fontWeight\": 900,\n              \"color\": \"#FFD700\",\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 6,\n                \"blur\": 14,\n                \"color\": \"#780014\"\n              },\n              \"align\": \"center\"\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"pop\",\n                \"at\": 0.05,\n                \"duration\": 0.4\n              }\n            }\n          },\n          {\n            \"id\": \"blessing-text\",\n            \"type\": \"text\",\n            \"text\": \"સૌના જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ આવે એવી પ્રાર્થના\",\n            \"x\": \"50%\",\n            \"y\": 610,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Noto Sans Gujarati\",\n              \"fontSize\": 48,\n              \"fontWeight\": 700,\n              \"color\": \"#FFFFFF\",\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 4,\n                \"blur\": 10,\n                \"color\": \"#000000\"\n              },\n              \"maxWidth\": 880,\n              \"align\": \"center\",\n              \"lineHeight\": 1.4\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"typewriter\",\n                \"at\": 0.15,\n                \"duration\": 0.9\n              }\n            }\n          }\n        ]\n      }\n    ],\n    \"transitions\": {\n      \"default\": {\n        \"type\": \"cut\",\n        \"duration\": 0.3\n      }\n    },\n    \"output\": {\n      \"format\": \"mp4\",\n      \"quality\": \"high\",\n      \"fadeInSeconds\": 0.25,\n      \"fadeOutSeconds\": 0.35\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "preview"
+              ]
+            },
+            "description": "Renders a high-resolution 1080x1920 single frame PNG in ~1.8 seconds. Returns image/png binary."
+          }
+        },
+        {
+          "name": "Preview Low-Res Clip (360p MP4)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"lowres\",\n  \"json\": {\n    \"schemaVersion\": 1,\n    \"meta\": {\n      \"title\": \"Summer Sale Promo\",\n      \"language\": \"en\",\n      \"description\": \"Modern product promotion reel\"\n    },\n    \"canvas\": {\n      \"width\": 1080,\n      \"height\": 1920,\n      \"fps\": 30,\n      \"background\": \"#0F172A\"\n    },\n    \"safeZone\": {\n      \"top\": 250,\n      \"bottom\": 250,\n      \"left\": 50,\n      \"right\": 50\n    },\n    \"fonts\": [\n      {\n        \"family\": \"Poppins\",\n        \"weight\": 900\n      }\n    ],\n    \"audio\": [\n      {\n        \"id\": \"promo-audio\",\n        \"src\": \"src/schema/examples/assets/voiceover.wav\",\n        \"start\": 0,\n        \"volume\": 0.9\n      }\n    ],\n    \"layers\": [\n      {\n        \"id\": \"bg-gradient\",\n        \"type\": \"gradientBackground\",\n        \"gradientType\": \"linear\",\n        \"angle\": 135,\n        \"stops\": [\n          {\n            \"offset\": 0,\n            \"color\": \"#0F172A\"\n          },\n          {\n            \"offset\": 0.5,\n            \"color\": \"#1E293B\"\n          },\n          {\n            \"offset\": 1,\n            \"color\": \"#0284C7\"\n          }\n        ]\n      },\n      {\n        \"id\": \"confetti\",\n        \"type\": \"confetti\",\n        \"seed\": 88,\n        \"count\": 50,\n        \"speed\": 1.2,\n        \"colors\": [\n          \"#38BDF8\",\n          \"#F43F5E\",\n          \"#FBBF24\",\n          \"#34D399\"\n        ]\n      },\n      {\n        \"id\": \"diagonal-accent\",\n        \"type\": \"diagonalPanel\",\n        \"x\": \"50%\",\n        \"y\": 960,\n        \"anchor\": \"center\",\n        \"color\": \"rgba(2, 132, 199, 0.2)\",\n        \"angle\": -15,\n        \"panelWidth\": 1400,\n        \"panelHeight\": 500,\n        \"stripeColor\": \"#38BDF8\",\n        \"stripeWidth\": 8\n      }\n    ],\n    \"scenes\": [\n      {\n        \"id\": \"scene-1\",\n        \"start\": 0,\n        \"end\": 1.8,\n        \"elements\": [\n          {\n            \"id\": \"badge\",\n            \"type\": \"chip\",\n            \"text\": \"EXCLUSIVE OFFER\",\n            \"x\": \"50%\",\n            \"y\": 380,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Poppins\",\n              \"fontSize\": 32,\n              \"fontWeight\": 700,\n              \"backgroundColor\": \"#F43F5E\",\n              \"textColor\": \"#FFFFFF\",\n              \"borderRadius\": 24,\n              \"paddingX\": 32,\n              \"paddingY\": 10\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"pop\",\n                \"duration\": 0.4\n              }\n            }\n          },\n          {\n            \"id\": \"main-heading\",\n            \"type\": \"text\",\n            \"text\": \"MEGA SALE\",\n            \"x\": \"50%\",\n            \"y\": 550,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Poppins\",\n              \"fontSize\": 150,\n              \"fontWeight\": 900,\n              \"color\": \"#FFFFFF\",\n              \"gradient\": {\n                \"colors\": [\n                  \"#FFFFFF\",\n                  \"#38BDF8\",\n                  \"#0284C7\"\n                ],\n                \"angle\": 90\n              },\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 8,\n                \"blur\": 24,\n                \"color\": \"#00000088\"\n              },\n              \"align\": \"center\"\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"scaleIn\",\n                \"from\": 0.5,\n                \"duration\": 0.45,\n                \"easing\": \"easeOutBack\"\n              }\n            }\n          },\n          {\n            \"id\": \"discount\",\n            \"type\": \"text\",\n            \"text\": \"UP TO 50% OFF\",\n            \"x\": \"50%\",\n            \"y\": 700,\n            \"anchor\": \"center\",\n            \"style\": {\n              \"fontFamily\": \"Poppins\",\n              \"fontSize\": 72,\n              \"fontWeight\": 900,\n              \"color\": \"#FBBF24\",\n              \"shadow\": {\n                \"x\": 0,\n                \"y\": 4,\n                \"blur\": 12,\n                \"color\": \"#000000\"\n              }\n            },\n            \"animation\": {\n              \"in\": {\n                \"preset\": \"slideIn\",\n                \"direction\": \"up\",\n                \"distance\": 80,\n                \"duration\": 0.4\n              }\n            }\n          }\n        ]\n      },\n      {\n        \"id\": \"scene-2\",\n        \"start\": 1.8,\n        \"end\": 3.5,\n        \"elements\": [\n          {\n            \"id\": \"cta-card\",\n            \"type\": \"card\",\n            \"x\": \"50%\",\n            \"y\": 600,\n            \"anchor\": \"center\",\n            \"width\": 900,\n            \"height\": 340,\n            \"backgroundColor\": \"rgba(255, 255, 255, 0.1)\",\n            \"borderRadius\": 30,\n            \"border\": {\n              \"color\": \"rgba(255, 255, 255, 0.2)\",\n              \"width\": 2\n            },\n            \"elements\": [\n              {\n                \"id\": \"cta-header\",\n                \"type\": \"text\",\n                \"text\": \"LIMITED TIME ONLY\",\n                \"x\": \"50%\",\n                \"y\": 80,\n                \"anchor\": \"center\",\n                \"style\": {\n                  \"fontFamily\": \"Poppins\",\n                  \"fontSize\": 44,\n                  \"fontWeight\": 700,\n                  \"color\": \"#94A3B8\"\n                }\n              },\n              {\n                \"id\": \"cta-button\",\n                \"type\": \"chip\",\n                \"text\": \"SHOP NOW ->\",\n                \"x\": \"50%\",\n                \"y\": 180,\n                \"anchor\": \"center\",\n                \"style\": {\n                  \"fontFamily\": \"Poppins\",\n                  \"fontSize\": 48,\n                  \"fontWeight\": 900,\n                  \"backgroundColor\": \"#38BDF8\",\n                  \"textColor\": \"#0F172A\",\n                  \"borderRadius\": 30,\n                  \"paddingX\": 48,\n                  \"paddingY\": 16\n                },\n                \"animation\": {\n                  \"loop\": {\n                    \"preset\": \"pulse\",\n                    \"amplitude\": 0.08,\n                    \"frequency\": 2\n                  }\n                }\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "preview"
+              ]
+            },
+            "description": "Renders a 360x640 fast preview MP4 clip for quick review."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Render Jobs",
+      "item": [
+        {
+          "name": "Submit Job - Gujarati Labh Pancham Reel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemaVersion\": 1,\n  \"meta\": {\n    \"title\": \"Labh Pancham Gujarati\",\n    \"language\": \"gu\",\n    \"description\": \"Festive Gujarati greeting reel for Labh Pancham\"\n  },\n  \"canvas\": {\n    \"width\": 1080,\n    \"height\": 1920,\n    \"fps\": 30,\n    \"background\": \"#0C1E7D\"\n  },\n  \"safeZone\": {\n    \"top\": 250,\n    \"bottom\": 250,\n    \"left\": 50,\n    \"right\": 50\n  },\n  \"fonts\": [\n    {\n      \"family\": \"Noto Sans Gujarati\",\n      \"weight\": 900,\n      \"style\": \"normal\"\n    }\n  ],\n  \"audio\": [\n    {\n      \"id\": \"vo\",\n      \"src\": \"src/schema/examples/assets/voiceover.wav\",\n      \"start\": 0,\n      \"volume\": 1,\n      \"fadeInSeconds\": 0.2,\n      \"fadeOutSeconds\": 0.3\n    }\n  ],\n  \"assets\": {\n    \"person\": {\n      \"type\": \"image\",\n      \"src\": \"src/schema/examples/assets/person.png\"\n    }\n  },\n  \"layers\": [\n    {\n      \"id\": \"bg-gradient\",\n      \"type\": \"gradientBackground\",\n      \"gradientType\": \"radial\",\n      \"angle\": 180,\n      \"stops\": [\n        {\n          \"offset\": 0,\n          \"color\": \"#1A3BA8\"\n        },\n        {\n          \"offset\": 0.6,\n          \"color\": \"#0C1E7D\"\n        },\n        {\n          \"offset\": 1,\n          \"color\": \"#060E3E\"\n        }\n      ],\n      \"animated\": false\n    },\n    {\n      \"id\": \"bg-mandala\",\n      \"type\": \"mandala\",\n      \"x\": \"50%\",\n      \"y\": 680,\n      \"anchor\": \"center\",\n      \"size\": 800,\n      \"opacity\": 0.15,\n      \"rotationSpeed\": 8,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FFFFFF33\"\n      ]\n    },\n    {\n      \"id\": \"top-toran\",\n      \"type\": \"toran\",\n      \"x\": \"50%\",\n      \"y\": 0,\n      \"anchor\": \"topCenter\",\n      \"drapeHeight\": 70,\n      \"flowerColors\": [\n        \"#FF8C00\",\n        \"#FFD700\",\n        \"#228B22\"\n      ]\n    },\n    {\n      \"id\": \"sparkles\",\n      \"type\": \"sparkles\",\n      \"seed\": 101,\n      \"count\": 20,\n      \"size\": 18,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FFFFFF\",\n        \"#FFE082\"\n      ]\n    },\n    {\n      \"id\": \"leader-cutout\",\n      \"type\": \"cutoutPhoto\",\n      \"src\": \"src/schema/examples/assets/person.png\",\n      \"x\": \"50%\",\n      \"y\": 1400,\n      \"anchor\": \"bottomCenter\",\n      \"width\": 600,\n      \"height\": 750,\n      \"zIndex\": 10,\n      \"outline\": {\n        \"color\": \"#FFD700\",\n        \"width\": 4\n      },\n      \"glow\": {\n        \"color\": \"#FFD70044\",\n        \"blur\": 25,\n        \"spread\": 0\n      },\n      \"shadow\": {\n        \"x\": 0,\n        \"y\": 12,\n        \"blur\": 30,\n        \"color\": \"#00000088\"\n      },\n      \"edgeFade\": {\n        \"direction\": \"bottom\",\n        \"size\": 140\n      },\n      \"animation\": {\n        \"in\": {\n          \"preset\": \"slideIn\",\n          \"direction\": \"up\",\n          \"distance\": 150,\n          \"at\": 0.1,\n          \"duration\": 0.6,\n          \"easing\": \"easeOutBack\"\n        }\n      }\n    },\n    {\n      \"id\": \"footer-card\",\n      \"type\": \"card\",\n      \"x\": \"50%\",\n      \"y\": 1780,\n      \"anchor\": \"center\",\n      \"width\": 980,\n      \"height\": 180,\n      \"zIndex\": 20,\n      \"backgroundColor\": \"rgba(10, 20, 60, 0.75)\",\n      \"borderRadius\": 24,\n      \"border\": {\n        \"color\": \"#FFD70088\",\n        \"width\": 2\n      },\n      \"shadow\": {\n        \"x\": 0,\n        \"y\": 10,\n        \"blur\": 25,\n        \"color\": \"#00000099\"\n      },\n      \"padding\": 20,\n      \"elements\": [\n        {\n          \"id\": \"footer-name\",\n          \"type\": \"text\",\n          \"text\": \"શ્રી રાજેશભાઈ પટેલ\",\n          \"x\": \"50%\",\n          \"y\": 50,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 48,\n            \"fontWeight\": 900,\n            \"color\": \"#FFD700\",\n            \"align\": \"center\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 3,\n              \"blur\": 6,\n              \"color\": \"#000000\"\n            }\n          }\n        },\n        {\n          \"id\": \"footer-chip\",\n          \"type\": \"chip\",\n          \"text\": \"કોર્પોરેટર, સુરત, વોર્ડ નંબર ૧૨\",\n          \"x\": \"50%\",\n          \"y\": 120,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 28,\n            \"fontWeight\": 700,\n            \"backgroundColor\": \"#FFD70022\",\n            \"textColor\": \"#FFFFFF\",\n            \"borderColor\": \"#FFD70066\",\n            \"borderWidth\": 1,\n            \"borderRadius\": 20,\n            \"paddingX\": 24,\n            \"paddingY\": 6\n          }\n        }\n      ]\n    }\n  ],\n  \"scenes\": [\n    {\n      \"id\": \"s1\",\n      \"start\": 0,\n      \"end\": 1.7,\n      \"elements\": [\n        {\n          \"id\": \"s1-tag\",\n          \"type\": \"chip\",\n          \"text\": \"શુભ પર્વ\",\n          \"x\": \"50%\",\n          \"y\": 320,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 32,\n            \"fontWeight\": 700,\n            \"backgroundColor\": \"#FF8C00\",\n            \"textColor\": \"#FFFFFF\",\n            \"borderRadius\": 25,\n            \"paddingX\": 30,\n            \"paddingY\": 10\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"fadeIn\",\n              \"at\": 0.1,\n              \"duration\": 0.3\n            }\n          }\n        },\n        {\n          \"id\": \"headline-s1\",\n          \"type\": \"text\",\n          \"text\": \"લાભ પાંચમ\",\n          \"x\": \"50%\",\n          \"y\": 480,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 140,\n            \"fontWeight\": 900,\n            \"color\": \"#FFFFFF\",\n            \"gradient\": {\n              \"colors\": [\n                \"#FFF59D\",\n                \"#FFD700\",\n                \"#FFA000\"\n              ],\n              \"angle\": 90\n            },\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 8,\n              \"blur\": 16,\n              \"color\": \"#780014\"\n            },\n            \"maxWidth\": 950,\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"scaleIn\",\n              \"from\": 1.8,\n              \"at\": 0.15,\n              \"duration\": 0.45,\n              \"easing\": \"easeOutBack\"\n            }\n          }\n        },\n        {\n          \"id\": \"subtext-s1\",\n          \"type\": \"text\",\n          \"text\": \"ના પાવન પર્વની હાર્દિક શુભકામનાઓ\",\n          \"x\": \"50%\",\n          \"y\": 620,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 46,\n            \"fontWeight\": 700,\n            \"color\": \"#FFFFFF\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 8,\n              \"color\": \"#000000\"\n            },\n            \"maxWidth\": 900,\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"slideIn\",\n              \"direction\": \"up\",\n              \"distance\": 80,\n              \"at\": 0.4,\n              \"duration\": 0.4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"start\": 1.7,\n      \"end\": 3.5,\n      \"elements\": [\n        {\n          \"id\": \"headline-s2\",\n          \"type\": \"text\",\n          \"text\": \"શુભ લાભ\",\n          \"x\": \"50%\",\n          \"y\": 440,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 120,\n            \"fontWeight\": 900,\n            \"color\": \"#FFD700\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 6,\n              \"blur\": 14,\n              \"color\": \"#780014\"\n            },\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"pop\",\n              \"at\": 0.05,\n              \"duration\": 0.4\n            }\n          }\n        },\n        {\n          \"id\": \"blessing-text\",\n          \"type\": \"text\",\n          \"text\": \"સૌના જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ આવે એવી પ્રાર્થના\",\n          \"x\": \"50%\",\n          \"y\": 610,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Gujarati\",\n            \"fontSize\": 48,\n            \"fontWeight\": 700,\n            \"color\": \"#FFFFFF\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 10,\n              \"color\": \"#000000\"\n            },\n            \"maxWidth\": 880,\n            \"align\": \"center\",\n            \"lineHeight\": 1.4\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"typewriter\",\n              \"at\": 0.15,\n              \"duration\": 0.9\n            }\n          }\n        }\n      ]\n    }\n  ],\n  \"transitions\": {\n    \"default\": {\n      \"type\": \"cut\",\n      \"duration\": 0.3\n    }\n  },\n  \"output\": {\n    \"format\": \"mp4\",\n    \"quality\": \"high\",\n    \"fadeInSeconds\": 0.25,\n    \"fadeOutSeconds\": 0.35\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs"
+              ]
+            },
+            "description": "Submits reference Gujarati festive greeting reel with cutout photo, audio synchronization, toran, mandala and footer card."
+          }
+        },
+        {
+          "name": "Submit Job - English Summer Promo Reel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemaVersion\": 1,\n  \"meta\": {\n    \"title\": \"Summer Sale Promo\",\n    \"language\": \"en\",\n    \"description\": \"Modern product promotion reel\"\n  },\n  \"canvas\": {\n    \"width\": 1080,\n    \"height\": 1920,\n    \"fps\": 30,\n    \"background\": \"#0F172A\"\n  },\n  \"safeZone\": {\n    \"top\": 250,\n    \"bottom\": 250,\n    \"left\": 50,\n    \"right\": 50\n  },\n  \"fonts\": [\n    {\n      \"family\": \"Poppins\",\n      \"weight\": 900\n    }\n  ],\n  \"audio\": [\n    {\n      \"id\": \"promo-audio\",\n      \"src\": \"src/schema/examples/assets/voiceover.wav\",\n      \"start\": 0,\n      \"volume\": 0.9\n    }\n  ],\n  \"layers\": [\n    {\n      \"id\": \"bg-gradient\",\n      \"type\": \"gradientBackground\",\n      \"gradientType\": \"linear\",\n      \"angle\": 135,\n      \"stops\": [\n        {\n          \"offset\": 0,\n          \"color\": \"#0F172A\"\n        },\n        {\n          \"offset\": 0.5,\n          \"color\": \"#1E293B\"\n        },\n        {\n          \"offset\": 1,\n          \"color\": \"#0284C7\"\n        }\n      ]\n    },\n    {\n      \"id\": \"confetti\",\n      \"type\": \"confetti\",\n      \"seed\": 88,\n      \"count\": 50,\n      \"speed\": 1.2,\n      \"colors\": [\n        \"#38BDF8\",\n        \"#F43F5E\",\n        \"#FBBF24\",\n        \"#34D399\"\n      ]\n    },\n    {\n      \"id\": \"diagonal-accent\",\n      \"type\": \"diagonalPanel\",\n      \"x\": \"50%\",\n      \"y\": 960,\n      \"anchor\": \"center\",\n      \"color\": \"rgba(2, 132, 199, 0.2)\",\n      \"angle\": -15,\n      \"panelWidth\": 1400,\n      \"panelHeight\": 500,\n      \"stripeColor\": \"#38BDF8\",\n      \"stripeWidth\": 8\n    }\n  ],\n  \"scenes\": [\n    {\n      \"id\": \"scene-1\",\n      \"start\": 0,\n      \"end\": 1.8,\n      \"elements\": [\n        {\n          \"id\": \"badge\",\n          \"type\": \"chip\",\n          \"text\": \"EXCLUSIVE OFFER\",\n          \"x\": \"50%\",\n          \"y\": 380,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Poppins\",\n            \"fontSize\": 32,\n            \"fontWeight\": 700,\n            \"backgroundColor\": \"#F43F5E\",\n            \"textColor\": \"#FFFFFF\",\n            \"borderRadius\": 24,\n            \"paddingX\": 32,\n            \"paddingY\": 10\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"pop\",\n              \"duration\": 0.4\n            }\n          }\n        },\n        {\n          \"id\": \"main-heading\",\n          \"type\": \"text\",\n          \"text\": \"MEGA SALE\",\n          \"x\": \"50%\",\n          \"y\": 550,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Poppins\",\n            \"fontSize\": 150,\n            \"fontWeight\": 900,\n            \"color\": \"#FFFFFF\",\n            \"gradient\": {\n              \"colors\": [\n                \"#FFFFFF\",\n                \"#38BDF8\",\n                \"#0284C7\"\n              ],\n              \"angle\": 90\n            },\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 8,\n              \"blur\": 24,\n              \"color\": \"#00000088\"\n            },\n            \"align\": \"center\"\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"scaleIn\",\n              \"from\": 0.5,\n              \"duration\": 0.45,\n              \"easing\": \"easeOutBack\"\n            }\n          }\n        },\n        {\n          \"id\": \"discount\",\n          \"type\": \"text\",\n          \"text\": \"UP TO 50% OFF\",\n          \"x\": \"50%\",\n          \"y\": 700,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Poppins\",\n            \"fontSize\": 72,\n            \"fontWeight\": 900,\n            \"color\": \"#FBBF24\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 12,\n              \"color\": \"#000000\"\n            }\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"slideIn\",\n              \"direction\": \"up\",\n              \"distance\": 80,\n              \"duration\": 0.4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"scene-2\",\n      \"start\": 1.8,\n      \"end\": 3.5,\n      \"elements\": [\n        {\n          \"id\": \"cta-card\",\n          \"type\": \"card\",\n          \"x\": \"50%\",\n          \"y\": 600,\n          \"anchor\": \"center\",\n          \"width\": 900,\n          \"height\": 340,\n          \"backgroundColor\": \"rgba(255, 255, 255, 0.1)\",\n          \"borderRadius\": 30,\n          \"border\": {\n            \"color\": \"rgba(255, 255, 255, 0.2)\",\n            \"width\": 2\n          },\n          \"elements\": [\n            {\n              \"id\": \"cta-header\",\n              \"type\": \"text\",\n              \"text\": \"LIMITED TIME ONLY\",\n              \"x\": \"50%\",\n              \"y\": 80,\n              \"anchor\": \"center\",\n              \"style\": {\n                \"fontFamily\": \"Poppins\",\n                \"fontSize\": 44,\n                \"fontWeight\": 700,\n                \"color\": \"#94A3B8\"\n              }\n            },\n            {\n              \"id\": \"cta-button\",\n              \"type\": \"chip\",\n              \"text\": \"SHOP NOW ->\",\n              \"x\": \"50%\",\n              \"y\": 180,\n              \"anchor\": \"center\",\n              \"style\": {\n                \"fontFamily\": \"Poppins\",\n                \"fontSize\": 48,\n                \"fontWeight\": 900,\n                \"backgroundColor\": \"#38BDF8\",\n                \"textColor\": \"#0F172A\",\n                \"borderRadius\": 30,\n                \"paddingX\": 48,\n                \"paddingY\": 16\n              },\n              \"animation\": {\n                \"loop\": {\n                  \"preset\": \"pulse\",\n                  \"amplitude\": 0.08,\n                  \"frequency\": 2\n                }\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs"
+              ]
+            },
+            "description": "Submits modern promotional sale reel with diagonal panel and confetti."
+          }
+        },
+        {
+          "name": "Submit Job - Hindi Diwali Greeting Reel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemaVersion\": 1,\n  \"meta\": {\n    \"title\": \"Diwali Greeting Hindi\",\n    \"language\": \"hi\",\n    \"description\": \"Festive Diwali greeting reel in Hindi\"\n  },\n  \"canvas\": {\n    \"width\": 1080,\n    \"height\": 1920,\n    \"fps\": 30,\n    \"background\": \"#3E0A00\"\n  },\n  \"safeZone\": {\n    \"top\": 250,\n    \"bottom\": 250,\n    \"left\": 50,\n    \"right\": 50\n  },\n  \"fonts\": [\n    {\n      \"family\": \"Noto Sans Devanagari\",\n      \"weight\": 900\n    },\n    {\n      \"family\": \"Rozha One\",\n      \"weight\": 400\n    }\n  ],\n  \"audio\": [\n    {\n      \"id\": \"festive-audio\",\n      \"src\": \"src/schema/examples/assets/voiceover.wav\",\n      \"start\": 0,\n      \"volume\": 1\n    }\n  ],\n  \"layers\": [\n    {\n      \"id\": \"bg-gradient\",\n      \"type\": \"gradientBackground\",\n      \"gradientType\": \"radial\",\n      \"angle\": 180,\n      \"stops\": [\n        {\n          \"offset\": 0,\n          \"color\": \"#7B1113\"\n        },\n        {\n          \"offset\": 0.5,\n          \"color\": \"#4A0000\"\n        },\n        {\n          \"offset\": 1,\n          \"color\": \"#1A0000\"\n        }\n      ]\n    },\n    {\n      \"id\": \"mandala-bg\",\n      \"type\": \"mandala\",\n      \"x\": \"50%\",\n      \"y\": 700,\n      \"size\": 900,\n      \"opacity\": 0.2,\n      \"rotationSpeed\": -6,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FF4500\"\n      ]\n    },\n    {\n      \"id\": \"fireworks\",\n      \"type\": \"fireworks\",\n      \"seed\": 99,\n      \"count\": 16,\n      \"intensity\": 1.2,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FF4500\",\n        \"#00FFFF\",\n        \"#FF1493\"\n      ]\n    },\n    {\n      \"id\": \"lanterns\",\n      \"type\": \"lantern\",\n      \"x\": \"50%\",\n      \"y\": 140,\n      \"anchor\": \"topCenter\",\n      \"count\": 3,\n      \"size\": 110,\n      \"color\": \"#FF8C00\"\n    },\n    {\n      \"id\": \"sparkles\",\n      \"type\": \"sparkles\",\n      \"seed\": 45,\n      \"count\": 30,\n      \"size\": 18,\n      \"colors\": [\n        \"#FFD700\",\n        \"#FFFFFF\"\n      ]\n    },\n    {\n      \"id\": \"diya-row\",\n      \"type\": \"diyaRow\",\n      \"x\": \"50%\",\n      \"y\": 1650,\n      \"anchor\": \"center\",\n      \"count\": 5,\n      \"spacing\": 140,\n      \"size\": 90\n    }\n  ],\n  \"scenes\": [\n    {\n      \"id\": \"s1\",\n      \"start\": 0,\n      \"end\": 1.8,\n      \"elements\": [\n        {\n          \"id\": \"tag\",\n          \"type\": \"chip\",\n          \"text\": \"प्रकाशोत्सव\",\n          \"x\": \"50%\",\n          \"y\": 380,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Devanagari\",\n            \"fontSize\": 34,\n            \"backgroundColor\": \"#FFD70033\",\n            \"textColor\": \"#FFD700\",\n            \"borderColor\": \"#FFD700\",\n            \"borderWidth\": 1.5,\n            \"borderRadius\": 24,\n            \"paddingX\": 30,\n            \"paddingY\": 8\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"fadeIn\",\n              \"duration\": 0.3\n            }\n          }\n        },\n        {\n          \"id\": \"title\",\n          \"type\": \"text\",\n          \"text\": \"शुभ दीपावली\",\n          \"x\": \"50%\",\n          \"y\": 550,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Rozha One\",\n            \"fontSize\": 150,\n            \"fontWeight\": 400,\n            \"color\": \"#FFD700\",\n            \"gradient\": {\n              \"colors\": [\n                \"#FFF59D\",\n                \"#FFD700\",\n                \"#FF8F00\"\n              ],\n              \"angle\": 90\n            },\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 8,\n              \"blur\": 20,\n              \"color\": \"#FF4500\"\n            }\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"scaleIn\",\n              \"from\": 1.8,\n              \"duration\": 0.5,\n              \"easing\": \"easeOutBack\"\n            }\n          }\n        },\n        {\n          \"id\": \"subtitle\",\n          \"type\": \"text\",\n          \"text\": \"की हार्दिक शुभकामनाएं\",\n          \"x\": \"50%\",\n          \"y\": 700,\n          \"anchor\": \"center\",\n          \"style\": {\n            \"fontFamily\": \"Noto Sans Devanagari\",\n            \"fontSize\": 52,\n            \"fontWeight\": 700,\n            \"color\": \"#FFFFFF\",\n            \"shadow\": {\n              \"x\": 0,\n              \"y\": 4,\n              \"blur\": 8,\n              \"color\": \"#000000\"\n            }\n          },\n          \"animation\": {\n            \"in\": {\n              \"preset\": \"slideIn\",\n              \"direction\": \"up\",\n              \"distance\": 60,\n              \"duration\": 0.4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"start\": 1.8,\n      \"end\": 3.5,\n      \"elements\": [\n        {\n          \"id\": \"blessing-card\",\n          \"type\": \"card\",\n          \"x\": \"50%\",\n          \"y\": 600,\n          \"anchor\": \"center\",\n          \"width\": 940,\n          \"height\": 380,\n          \"backgroundColor\": \"rgba(0, 0, 0, 0.45)\",\n          \"borderRadius\": 24,\n          \"border\": {\n            \"color\": \"#FFD70088\",\n            \"width\": 2\n          },\n          \"elements\": [\n            {\n              \"id\": \"card-title\",\n              \"type\": \"text\",\n              \"text\": \"विक्रम संवत २०८३\",\n              \"x\": \"50%\",\n              \"y\": 80,\n              \"anchor\": \"center\",\n              \"style\": {\n                \"fontFamily\": \"Noto Sans Devanagari\",\n                \"fontSize\": 48,\n                \"fontWeight\": 900,\n                \"color\": \"#FFD700\"\n              }\n            },\n            {\n              \"id\": \"card-msg\",\n              \"type\": \"text\",\n              \"text\": \"यह पावन पर्व आपके जीवन में सुख, शांति, समृद्धि और उत्तम स्वास्थ्य लेकर आए।\",\n              \"x\": \"50%\",\n              \"y\": 210,\n              \"anchor\": \"center\",\n              \"style\": {\n                \"fontFamily\": \"Noto Sans Devanagari\",\n                \"fontSize\": 44,\n                \"fontWeight\": 700,\n                \"color\": \"#FFFFFF\",\n                \"maxWidth\": 820,\n                \"lineHeight\": 1.4\n              },\n              \"animation\": {\n                \"in\": {\n                  \"preset\": \"fadeIn\",\n                  \"duration\": 0.6\n                }\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs"
+              ]
+            },
+            "description": "Submits Hindi Diwali festive greeting reel with fireworks, diyas, lanterns, and blessings card."
+          }
+        },
+        {
+          "name": "Get Job Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Polls rendering status, progress (0..1), preflight warnings, and result download URLs."
+          }
+        },
+        {
+          "name": "Cancel Job",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/jobs/{{jobId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Cancels a queued or in-progress render job."
+          }
+        }
+      ]
+    }
+  ]
+}

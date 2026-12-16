@@ -1,0 +1,984 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "Labh Pancham Gujarati (Postman test)",
+    "language": "gu"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "background": "#0C1E7D"
+  },
+  "safeZone": {
+    "top": 250,
+    "bottom": 250
+  },
+  "fonts": [
+    {
+      "family": "Noto Sans Gujarati",
+      "weight": 900
+    },
+    {
+      "family": "Noto Sans Gujarati",
+      "weight": 700
+    }
+  ],
+  "audio": [
+    {
+      "id": "vo",
+      "src": "https://mycard.trynfc.com/voice_gu.wav",
+      "start": 0,
+      "volume": 1
+    }
+  ],
+  "assets": {
+    "person": {
+      "type": "image",
+      "src": "https://mycard.trynfc.com/person_plain.png"
+    }
+  },
+  "layers": [
+    {
+      "id": "sky",
+      "type": "gradientBackground",
+      "angle": 180,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#08125C"
+        },
+        {
+          "offset": 1,
+          "color": "#1846B9"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "type": "sparkles",
+      "count": 120,
+      "seed": 3,
+      "colors": [
+        "#FFFFFF"
+      ],
+      "area": {
+        "x": 0,
+        "y": 260,
+        "width": 1080,
+        "height": 840
+      }
+    },
+    {
+      "id": "panel",
+      "type": "diagonalPanel",
+      "points": [
+        [
+          0,
+          880
+        ],
+        [
+          1080,
+          560
+        ],
+        [
+          1080,
+          1700
+        ],
+        [
+          0,
+          1700
+        ]
+      ],
+      "fill": {
+        "from": "#DE203A",
+        "to": "#A00C20"
+      },
+      "edgeStripe": {
+        "color": "#FFFFFF",
+        "width": 40
+      },
+      "animation": {
+        "in": {
+          "preset": "slideIn",
+          "direction": "up",
+          "distance": 500,
+          "at": 0,
+          "duration": 0.9
+        }
+      }
+    },
+    {
+      "id": "rangoli",
+      "type": "mandala",
+      "x": 540,
+      "y": 1000,
+      "size": 900,
+      "opacity": 0.22,
+      "rotationDegreesPerSecond": -7,
+      "colors": [
+        "#FF9933",
+        "#FFD65A",
+        "#FFFFFF",
+        "#138808",
+        "#FF7828"
+      ]
+    },
+    {
+      "id": "fw",
+      "type": "fireworks",
+      "seed": 7,
+      "bursts": [
+        {
+          "at": 0.15,
+          "x": 270,
+          "y": 640,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 0.55,
+          "x": 820,
+          "y": 520,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 1.3,
+          "x": 560,
+          "y": 420,
+          "color": "#96C8FF"
+        },
+        {
+          "at": 2.2,
+          "x": 200,
+          "y": 960,
+          "color": "#FF7882"
+        },
+        {
+          "at": 3.6,
+          "x": 880,
+          "y": 760,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 5.0,
+          "x": 220,
+          "y": 600,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 6.4,
+          "x": 780,
+          "y": 480,
+          "color": "#96C8FF"
+        },
+        {
+          "at": 7.8,
+          "x": 540,
+          "y": 380,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 9.3,
+          "x": 860,
+          "y": 900,
+          "color": "#FF7882"
+        },
+        {
+          "at": 10.8,
+          "x": 230,
+          "y": 520,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 12.4,
+          "x": 800,
+          "y": 620,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 14.0,
+          "x": 560,
+          "y": 360,
+          "color": "#96C8FF"
+        },
+        {
+          "at": 15.6,
+          "x": 210,
+          "y": 800,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 17.2,
+          "x": 880,
+          "y": 560,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 19.0,
+          "x": 540,
+          "y": 430,
+          "color": "#FF7882"
+        },
+        {
+          "at": 20.6,
+          "x": 260,
+          "y": 560,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 21.4,
+          "x": 840,
+          "y": 700,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 22.6,
+          "x": 540,
+          "y": 340,
+          "color": "#96C8FF"
+        },
+        {
+          "at": 23.8,
+          "x": 200,
+          "y": 900,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 24.6,
+          "x": 880,
+          "y": 880,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 26.0,
+          "x": 230,
+          "y": 560,
+          "color": "#FFD65A"
+        },
+        {
+          "at": 27.2,
+          "x": 830,
+          "y": 640,
+          "color": "#FF7882"
+        },
+        {
+          "at": 28.4,
+          "x": 540,
+          "y": 380,
+          "color": "#FFFFFF"
+        },
+        {
+          "at": 29.4,
+          "x": 260,
+          "y": 820,
+          "color": "#96C8FF"
+        }
+      ]
+    },
+    {
+      "id": "lanternL",
+      "type": "lantern",
+      "x": 120,
+      "y": 240,
+      "size": 72,
+      "swingDegrees": 5
+    },
+    {
+      "id": "lanternR",
+      "type": "lantern",
+      "x": 960,
+      "y": 240,
+      "size": 72,
+      "swingDegrees": 5,
+      "phase": 1.7
+    },
+    {
+      "id": "person",
+      "type": "cutoutPhoto",
+      "assetId": "person",
+      "x": 540,
+      "y": 1600,
+      "width": 960,
+      "anchor": "bottomCenter",
+      "outline": {
+        "color": "#FFFFFF",
+        "width": 8
+      },
+      "shadow": {
+        "x": 10,
+        "y": 14,
+        "blur": 18,
+        "color": "#1E0014",
+        "opacity": 0.6
+      },
+      "edgeFadePx": 90,
+      "animation": {
+        "in": {
+          "preset": "slideIn",
+          "direction": "up",
+          "distance": 700,
+          "at": 0,
+          "duration": 0.8
+        }
+      }
+    },
+    {
+      "id": "bar",
+      "type": "shape",
+      "shape": "rectangle",
+      "x": 540,
+      "y": 1792,
+      "width": 1080,
+      "height": 255,
+      "fill": "#081250"
+    },
+    {
+      "id": "barLine",
+      "type": "shape",
+      "shape": "rectangle",
+      "x": 540,
+      "y": 1667,
+      "width": 1080,
+      "height": 5,
+      "fill": "#CC182C"
+    },
+    {
+      "id": "diyas",
+      "type": "diyaRow",
+      "x": 540,
+      "y": 1790,
+      "count": 7,
+      "spacing": 130,
+      "seed": 2
+    },
+    {
+      "id": "card",
+      "type": "card",
+      "x": 540,
+      "y": 1547,
+      "width": 1008,
+      "height": 190,
+      "radius": 30,
+      "fill": "#FFFFFF",
+      "shadow": {
+        "x": 0,
+        "y": 14,
+        "blur": 14,
+        "color": "#000000",
+        "opacity": 0.5
+      },
+      "accentStripe": {
+        "color": "#CC182C",
+        "width": 22
+      }
+    },
+    {
+      "id": "fName",
+      "type": "text",
+      "text": "અરશદ જરીવાલા",
+      "x": 94,
+      "y": 1497,
+      "anchor": "centerLeft",
+      "at": 0,
+      "style": {
+        "fontFamily": "Noto Sans Gujarati",
+        "fontSize": 60,
+        "fontWeight": 900,
+        "color": "#0C1E7D",
+        "maxWidth": 640,
+        "align": "left"
+      }
+    },
+    {
+      "id": "fL1",
+      "type": "text",
+      "text": "કોર્પોરેટર સુરત વોર્ડ નંબર ૧૨",
+      "x": 94,
+      "y": 1560,
+      "anchor": "centerLeft",
+      "at": 0,
+      "style": {
+        "fontFamily": "Noto Sans Gujarati",
+        "fontSize": 29,
+        "fontWeight": 700,
+        "color": "#3C466E",
+        "maxWidth": 700,
+        "align": "left"
+      }
+    },
+    {
+      "id": "fL2",
+      "type": "text",
+      "text": "સુરત મહાનગરપાલિકા કોંગ્રેસ પક્ષના નેતા",
+      "x": 94,
+      "y": 1598,
+      "anchor": "centerLeft",
+      "at": 0,
+      "style": {
+        "fontFamily": "Noto Sans Gujarati",
+        "fontSize": 29,
+        "fontWeight": 700,
+        "color": "#3C466E",
+        "maxWidth": 700,
+        "align": "left"
+      }
+    },
+    {
+      "id": "badge",
+      "type": "chip",
+      "text": "લાભ પાંચમ",
+      "x": 905,
+      "y": 1547,
+      "anchor": "center",
+      "style": {
+        "fontFamily": "Noto Sans Gujarati",
+        "fontSize": 34,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "background": "#CC182C",
+        "borderColor": "#0C1E7D",
+        "borderWidth": 4,
+        "paddingX": 24,
+        "paddingY": 12
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 3.55,
+      "elements": [
+        {
+          "id": "headline",
+          "type": "text",
+          "text": "લાભ પાંચમ",
+          "x": "50%",
+          "y": 392,
+          "anchor": "center",
+          "at": 0.15,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 150,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.15,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "chip1",
+          "type": "chip",
+          "text": "આપ સૌને હાર્દિક શુભેચ્છાઓ",
+          "x": "50%",
+          "y": 540,
+          "anchor": "center",
+          "at": 0.9,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 44,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "background": "#CC182C",
+            "borderColor": "#FFFFFF",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 0.9,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "chip2",
+          "type": "chip",
+          "text": "વિક્રમ સંવત ૨૦૮૩",
+          "x": "50%",
+          "y": 1390,
+          "anchor": "center",
+          "at": 1.7,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 52,
+            "fontWeight": 900,
+            "color": "#0C1E7D",
+            "background": "#FFFFFF",
+            "borderColor": "#CC182C",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 1.7,
+              "duration": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "start": 3.55,
+      "end": 9.6,
+      "elements": [
+        {
+          "id": "small",
+          "type": "text",
+          "text": "નૂતન વર્ષ  •  વિક્રમ સંવત",
+          "x": "50%",
+          "y": 290,
+          "anchor": "center",
+          "at": 0.1,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 46,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center"
+          },
+          "animation": {
+            "in": {
+              "preset": "wipe",
+              "direction": "right",
+              "at": 0.1,
+              "duration": 0.4
+            }
+          }
+        },
+        {
+          "id": "year",
+          "type": "text",
+          "text": "૨૦૮૩",
+          "x": "50%",
+          "y": 430,
+          "anchor": "center",
+          "at": 0.4,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 190,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.4,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "chip",
+          "type": "chip",
+          "text": "સુખ • સમૃદ્ધિ • સફળતા",
+          "x": "50%",
+          "y": 1390,
+          "anchor": "center",
+          "at": 2.8,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 50,
+            "fontWeight": 900,
+            "color": "#0C1E7D",
+            "background": "#FFFFFF",
+            "borderColor": "#CC182C",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 2.8,
+              "duration": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "start": 9.6,
+      "end": 17.82,
+      "elements": [
+        {
+          "id": "headline",
+          "type": "text",
+          "text": "શુભ  લાભ",
+          "x": "50%",
+          "y": 392,
+          "anchor": "center",
+          "at": 0.15,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 150,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.15,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "swL",
+          "type": "shape",
+          "shape": "swastik",
+          "x": 195,
+          "y": 340,
+          "width": 110,
+          "height": 110,
+          "fill": "#FFFFFF",
+          "at": 0.5,
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 0.5,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "swR",
+          "type": "shape",
+          "shape": "swastik",
+          "x": 885,
+          "y": 340,
+          "width": 110,
+          "height": 110,
+          "fill": "#FFFFFF",
+          "at": 0.6,
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 0.6,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "chip1",
+          "type": "chip",
+          "text": "નવા સંકલ્પોની શુભ શરૂઆત",
+          "x": "50%",
+          "y": 540,
+          "anchor": "center",
+          "at": 1.0,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 42,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "background": "#CC182C",
+            "borderColor": "#FFFFFF",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 1.0,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "chip2",
+          "type": "chip",
+          "text": "દરેક કામમાં લાભ • દરેક ઘરમાં ખુશહાલી",
+          "x": "50%",
+          "y": 1390,
+          "anchor": "center",
+          "at": 4.3,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 38,
+            "fontWeight": 900,
+            "color": "#0C1E7D",
+            "background": "#FFFFFF",
+            "borderColor": "#CC182C",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 4.3,
+              "duration": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "start": 17.82,
+      "end": 23.86,
+      "elements": [
+        {
+          "id": "headline",
+          "type": "text",
+          "text": "ભાઈચારો • એકતા",
+          "x": "50%",
+          "y": 392,
+          "anchor": "center",
+          "at": 0.1,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 110,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.1,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "sub",
+          "type": "text",
+          "text": "ગાંધી-સરદારની પાવન ધરતી પર",
+          "x": "50%",
+          "y": 520,
+          "anchor": "center",
+          "at": 0.8,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 44,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center"
+          },
+          "animation": {
+            "in": {
+              "preset": "wipe",
+              "direction": "right",
+              "at": 0.8,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "chip",
+          "type": "chip",
+          "text": "સદ્ભાવ • ન્યાય • વિકાસ",
+          "x": "50%",
+          "y": 1390,
+          "anchor": "center",
+          "at": 2.4,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 50,
+            "fontWeight": 900,
+            "color": "#0C1E7D",
+            "background": "#FFFFFF",
+            "borderColor": "#CC182C",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 2.4,
+              "duration": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "start": 23.86,
+      "end": 30.76,
+      "elements": [
+        {
+          "id": "h1",
+          "type": "text",
+          "text": "લાભ પાંચમની",
+          "x": "50%",
+          "y": 340,
+          "anchor": "center",
+          "at": 0.1,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 100,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.1,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "h2",
+          "type": "text",
+          "text": "શુભેચ્છાઓ!",
+          "x": "50%",
+          "y": 470,
+          "anchor": "center",
+          "at": 0.4,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 120,
+            "fontWeight": 900,
+            "color": "#FFFFFF",
+            "maxWidth": 900,
+            "align": "center",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 4,
+              "color": "#780014"
+            }
+          },
+          "animation": {
+            "in": {
+              "preset": "scaleIn",
+              "from": 1.9,
+              "at": 0.4,
+              "duration": 0.35
+            }
+          }
+        },
+        {
+          "id": "chip",
+          "type": "chip",
+          "text": "હંમેશા આપની સાથે — અરશદ જરીવાલા",
+          "x": "50%",
+          "y": 1390,
+          "anchor": "center",
+          "at": 0.9,
+          "style": {
+            "fontFamily": "Noto Sans Gujarati",
+            "fontSize": 40,
+            "fontWeight": 900,
+            "color": "#0C1E7D",
+            "background": "#FFFFFF",
+            "borderColor": "#CC182C",
+            "borderWidth": 5,
+            "paddingX": 46,
+            "paddingY": 18,
+            "maxWidth": 980
+          },
+          "animation": {
+            "in": {
+              "preset": "pop",
+              "at": 0.9,
+              "duration": 0.5
+            }
+          }
+        },
+        {
+          "id": "ribbon",
+          "type": "ribbon",
+          "x": "50%",
+          "y": 1470,
+          "width": 560,
+          "height": 14,
+          "colors": [
+            "#CC182C",
+            "#FFFFFF",
+            "#0C1E7D"
+          ],
+          "at": 1.5,
+          "animation": {
+            "in": {
+              "preset": "wipe",
+              "direction": "right",
+              "at": 1.5,
+              "duration": 0.5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "transitions": {
+    "default": {
+      "type": "cut"
+    }
+  },
+  "output": {
+    "format": "mp4",
+    "quality": "high",
+    "fadeInSeconds": 0.25,
+    "fadeOutSeconds": 0.35
+  }
+}

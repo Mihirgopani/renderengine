@@ -1,0 +1,63 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: reel-engine-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reel-engine-api
+    restart: unless-stopped
+    command: npm run server
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+      - REDIS_URL=redis://redis:6379
+      - API_KEYS_HASHED=625faa3fbbc3d2bd9d6ee7678d04cc5339cb33dc68d9b58451853d60046e226a
+      - STORAGE_DRIVER=local
+      - STORAGE_DIR=/data
+      - PUBLIC_BASE_URL=http://localhost:8080
+      - WEBHOOK_SECRET=default-webhook-secret-change-me
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - render_data:/data
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reel-engine-worker
+    restart: unless-stopped
+    command: npm run worker
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - WORKER_CONCURRENCY=1
+      - RENDER_CONCURRENCY=2
+      - STORAGE_DRIVER=local
+      - STORAGE_DIR=/data
+      - PUBLIC_BASE_URL=http://localhost:8080
+      - WEBHOOK_SECRET=default-webhook-secret-change-me
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - render_data:/data
+
+volumes:
+  redis_data:
+  render_data:
