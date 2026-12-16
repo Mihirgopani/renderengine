@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { makeCancelSignal } from "@remotion/renderer";
 import { Worker, type Job } from "bullmq";
 import { prepareJobAssets } from "./assets.js";
 import { resolveSceneTimingsFromAudio } from "./audio.js";
@@ -77,7 +78,18 @@ export async function processJob(
   jobState.status = "downloading";
   memoryJobStore.set(jobId, jobState);
 
+  const { cancelSignal, cancel } = makeCancelSignal();
+  let timeoutId: NodeJS.Timeout | null = null;
+
   try {
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timeoutId = setTimeout(() => {
+        cancel();
+        reject(new Error(`Render job exceeded maxJobSeconds (${config.maxJobSeconds}s)`));
+      }, config.maxJobSeconds * 1000);
+      timeoutId.unref();
+    });
+
     // 1. Download & prepare assets (SSRF, size, magic bytes, sanitize)
     let spec = await prepareJobAssets(jobData.spec, tempDir, config.allowedHosts);
 
@@ -99,17 +111,21 @@ export async function processJob(
     const videoOutPath = path.join(tempDir, "output.mp4");
     const posterOutPath = path.join(tempDir, "poster.png");
 
-    // 5. Render video
-    const { durationInFrames, durationSeconds } = await renderReelToVideo({
-      spec,
-      outputPath: videoOutPath,
-      concurrency: config.renderConcurrency,
-      onProgress: (p: { progress: number; renderedFrames: number }) => {
-        const prog = 0.05 + p.progress * 0.85; // 5% to 90%
-        jobState.progress = parseFloat(prog.toFixed(2));
-        onProgress?.(jobState.progress);
-      },
-    });
+    // 5. Render video (bounded by maxJobSeconds)
+    const { durationInFrames, durationSeconds } = await Promise.race([
+      renderReelToVideo({
+        spec,
+        outputPath: videoOutPath,
+        concurrency: config.renderConcurrency,
+        cancelSignal,
+        onProgress: (p: { progress: number; renderedFrames: number }) => {
+          const prog = 0.05 + p.progress * 0.85; // 5% to 90%
+          jobState.progress = parseFloat(prog.toFixed(2));
+          onProgress?.(jobState.progress);
+        },
+      }),
+      timeoutPromise,
+    ]);
 
     // 6. Extract poster image (first second or mid-point)
     jobState.progress = 0.92;
@@ -186,6 +202,9 @@ export async function processJob(
 
     throw err;
   } finally {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
     // 10. Clean up temp folder
     try {
       if (fs.existsSync(tempDir)) {

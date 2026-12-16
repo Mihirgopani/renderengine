@@ -1,9 +1,11 @@
 import path from "path";
 import { bundle } from "@remotion/bundler";
 import {
+  ensureBrowser,
   renderMedia,
   renderStill,
   selectComposition,
+  type CancelSignal,
   type RenderMediaOnProgress,
 } from "@remotion/renderer";
 import ffmpegPath from "ffmpeg-static";
@@ -30,8 +32,10 @@ export async function getOrCreateBundle(): Promise<string> {
   }
 
   bundlingPromise = (async () => {
+    const startMs = Date.now();
     try {
       const entryPoint = path.resolve(process.cwd(), "src/remotion/index.ts");
+      console.log(`[Render] Bundling Remotion entry: ${entryPoint}`);
       const serveUrl = await bundle({
         entryPoint,
         // Ensure webpack handles .ttf files as assets
@@ -59,6 +63,7 @@ export async function getOrCreateBundle(): Promise<string> {
         },
       });
       cachedBundleUrl = serveUrl;
+      console.log(`[Render] Remotion bundle ready in ${Date.now() - startMs}ms`);
       return serveUrl;
     } catch (err) {
       bundlingPromise = null;
@@ -69,12 +74,27 @@ export async function getOrCreateBundle(): Promise<string> {
   return bundlingPromise;
 }
 
+export async function warmUpRenderer(): Promise<void> {
+  const logLevel = process.env.NODE_ENV === "test" ? "error" : "info";
+  try {
+    console.log("[Render] Warming up Remotion bundle and browser...");
+    await Promise.all([
+      ensureBrowser({ logLevel }),
+      getOrCreateBundle(),
+    ]);
+    console.log("[Render] Remotion warmup complete");
+  } catch (err) {
+    console.warn("[Render] Remotion warmup warning:", (err as Error).message);
+  }
+}
+
 export interface RenderMediaOptions {
   spec: ReelSpec;
   outputPath: string;
   concurrency?: number;
   onProgress?: RenderMediaOnProgress;
   scale?: number;
+  cancelSignal?: CancelSignal;
 }
 
 export async function renderReelToVideo({
@@ -83,15 +103,22 @@ export async function renderReelToVideo({
   concurrency = 2,
   onProgress,
   scale = 1,
+  cancelSignal,
 }: RenderMediaOptions): Promise<{ durationInFrames: number; durationSeconds: number }> {
+  const logLevel = process.env.NODE_ENV === "test" ? "error" : "info";
   const serveUrl = await getOrCreateBundle();
 
+  console.log("[Render] Selecting composition...");
+  const selectStart = Date.now();
   const composition = await selectComposition({
     serveUrl,
     id: "Reel",
     inputProps: spec,
+    logLevel,
   });
+  console.log(`[Render] Composition selected in ${Date.now() - selectStart}ms (${composition.durationInFrames} frames)`);
 
+  const renderStart = Date.now();
   await renderMedia({
     composition,
     serveUrl,
@@ -100,8 +127,11 @@ export async function renderReelToVideo({
     inputProps: spec,
     concurrency,
     scale,
+    logLevel,
+    cancelSignal,
     onProgress,
   });
+  console.log(`[Render] renderMedia completed in ${Date.now() - renderStart}ms`);
 
   const fps = composition.fps || 30;
   const durationInFrames = composition.durationInFrames;

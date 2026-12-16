@@ -8,6 +8,7 @@ import { cleanExpiredOutputs } from "./cleanup.js";
 import { config } from "./config.js";
 import { isBrowserRequest, renderNotFoundHtml } from "./notFoundPage.js";
 import { getQueueStats, isRedisAvailable } from "./queue.js";
+import { warmUpRenderer } from "./render.js";
 import { jobsRoutes } from "./routes/jobs.js";
 import { previewRoutes } from "./routes/preview.js";
 import { rateLimitHook, securityHeadersHook } from "./security.js";
@@ -118,6 +119,10 @@ export async function startServer(): Promise<FastifyInstance> {
 
     await app.listen({ port: config.port, host: config.host });
     console.log(`[Server] Reel Render Engine API listening on http://${config.host}:${config.port}`);
+
+    if (config.nodeEnv !== "test") {
+      warmUpRenderer();
+    }
 
     // Run retention cleanup on startup and every 6 hours
     cleanExpiredOutputs();
