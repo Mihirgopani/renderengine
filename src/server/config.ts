@@ -23,8 +23,14 @@ export const config = {
   maxQueuedJobs: parseInt(process.env.MAX_QUEUED_JOBS || "50", 10),
   brandHomeUrl: process.env.BRAND_HOME_URL || "https://scalyfied.com",
   redisUrl: process.env.REDIS_URL || "redis://127.0.0.1:6379",
-  workerConcurrency: parseInt(process.env.WORKER_CONCURRENCY || "2", 10),
-  renderConcurrency: parseInt(process.env.RENDER_CONCURRENCY || "2", 10),
+  workerConcurrency: parseInt(
+    process.env.WORKER_CONCURRENCY || (nodeEnv === "production" ? "1" : "2"),
+    10
+  ),
+  renderConcurrency: parseInt(
+    process.env.RENDER_CONCURRENCY || (nodeEnv === "production" ? "1" : "2"),
+    10
+  ),
   storageDriver: process.env.STORAGE_DRIVER || "local",
   storageDir: process.env.STORAGE_DIR || "./data",
   publicBaseUrl: process.env.PUBLIC_BASE_URL || "http://localhost:8080",

@@ -78,10 +78,8 @@ export async function warmUpRenderer(): Promise<void> {
   const logLevel = process.env.NODE_ENV === "test" ? "error" : "info";
   try {
     console.log("[Render] Warming up Remotion bundle and browser...");
-    await Promise.all([
-      ensureBrowser({ logLevel }),
-      getOrCreateBundle(),
-    ]);
+    await getOrCreateBundle();
+    await ensureBrowser({ logLevel });
     console.log("[Render] Remotion warmup complete");
   } catch (err) {
     console.warn("[Render] Remotion warmup warning:", (err as Error).message);

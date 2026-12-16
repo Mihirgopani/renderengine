@@ -4,6 +4,10 @@ import sharp from "sharp";
 import type { ReelElement, ReelSpec } from "../schema/reel.js";
 import { SsrfError, validateSafeUrl } from "./ssrf.js";
 
+// Limit libvips/glib worker threads to avoid EAGAIN on thread-constrained hosts (e.g., Hostinger)
+sharp.concurrency(1);
+sharp.cache(false);
+
 export const LIMITS = {
   IMAGE_MAX_BYTES: 15 * 1024 * 1024, // 15MB
   AUDIO_MAX_BYTES: 25 * 1024 * 1024, // 25MB
