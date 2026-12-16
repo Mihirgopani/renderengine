@@ -116,6 +116,9 @@ export async function startServer(): Promise<FastifyInstance> {
       );
     }
 
+    await app.listen({ port: config.port, host: config.host });
+    console.log(`[Server] Reel Render Engine API listening on http://${config.host}:${config.port}`);
+
     // Run retention cleanup on startup and every 6 hours
     cleanExpiredOutputs();
     const cleanupTimer = setInterval(() => {
@@ -123,18 +126,22 @@ export async function startServer(): Promise<FastifyInstance> {
     }, 6 * 60 * 60 * 1000);
     cleanupTimer.unref();
 
-    const redisReady = await isRedisAvailable();
-    if (redisReady) {
-      console.log(`[Server] Redis detected. Initializing BullMQ worker pool (concurrency: ${config.workerConcurrency})...`);
-      startWorker();
-    } else {
-      console.log(
-        `[Server] Initializing in-memory concurrent worker pool (concurrency: ${config.workerConcurrency})...`
-      );
-    }
-
-    await app.listen({ port: config.port, host: config.host });
-    console.log(`[Server] Reel Render Engine API listening on http://${config.host}:${config.port}`);
+    isRedisAvailable()
+      .then((redisReady) => {
+        if (redisReady) {
+          console.log(
+            `[Server] Redis detected. Initializing BullMQ worker pool (concurrency: ${config.workerConcurrency})...`
+          );
+          startWorker();
+        } else {
+          console.log(
+            `[Server] Initializing in-memory concurrent worker pool (concurrency: ${config.workerConcurrency})...`
+          );
+        }
+      })
+      .catch((err) => {
+        console.warn("[Server] Redis availability check failed:", err);
+      });
   } catch (err: any) {
     if (err?.code === "EADDRINUSE") {
       console.error(
@@ -148,7 +155,3 @@ export async function startServer(): Promise<FastifyInstance> {
   return app;
 }
 
-// Start if executed directly
-if (process.argv[1] && process.argv[1].endsWith("app.ts")) {
-  startServer();
-}

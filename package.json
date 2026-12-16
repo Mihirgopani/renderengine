@@ -2,14 +2,15 @@
   "name": "reel-engine",
   "version": "1.0.0",
   "description": "Deterministic Reel Render Engine using Remotion, Fastify, and BullMQ",
-  "main": "dist/remotion/index.js",
+  "main": "dist/src/server/index.js",
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "start": "node dist/src/server/index.js",
     "render": "tsx src/cli/render.ts",
     "preview": "tsx src/cli/preview.ts",
     "clean:port": "lsof -ti:8085 | xargs kill -9 2>/dev/null || true",
-    "server": "lsof -ti:8085 | xargs kill -9 2>/dev/null || true; tsx src/server/app.ts",
+    "server": "lsof -ti:8085 | xargs kill -9 2>/dev/null || true; tsx src/server/index.ts",
     "worker": "tsx src/server/worker.ts",
     "test": "vitest run"
   },
