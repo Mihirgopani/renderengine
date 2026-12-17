@@ -32,6 +32,9 @@ RUN npm ci
 COPY src/ ./src/
 COPY fonts/ ./fonts/
 
+# Compile TypeScript, pre-bundle Remotion, and pre-install Remotion browser
+RUN npm run build && npm run build:remotion
+
 # Install bundled fonts into system font path
 RUN mkdir -p /usr/share/fonts/truetype/custom \
     && cp fonts/*.ttf /usr/share/fonts/truetype/custom/ \
@@ -49,4 +52,4 @@ ENV NODE_ENV=production
 
 EXPOSE 8080
 
-CMD ["npm", "run", "server"]
+CMD ["npm", "start"]

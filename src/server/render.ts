@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import { bundle } from "@remotion/bundler";
 import {
@@ -22,8 +23,39 @@ if (ffmpegPath) {
 let cachedBundleUrl: string | null = null;
 let bundlingPromise: Promise<string> | null = null;
 
+const PREBUILT_BUNDLE_DIR = path.resolve(process.cwd(), "dist/remotion-bundle");
+
+export function getRemotionWebpackOverride() {
+  return (currentConfig: any) => ({
+    ...currentConfig,
+    resolve: {
+      ...currentConfig.resolve,
+      extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
+      extensionAlias: {
+        ".js": [".ts", ".tsx", ".js"],
+      },
+    },
+    module: {
+      ...currentConfig.module,
+      rules: [
+        ...(currentConfig.module?.rules ?? []),
+        {
+          test: /\.(ttf|woff|woff2|eot|otf)$/i,
+          type: "asset/resource",
+        },
+      ],
+    },
+  });
+}
+
 export async function getOrCreateBundle(): Promise<string> {
   if (cachedBundleUrl) {
+    return cachedBundleUrl;
+  }
+
+  if (fs.existsSync(path.join(PREBUILT_BUNDLE_DIR, "index.html"))) {
+    console.log(`[Render] Using prebuilt Remotion bundle at ${PREBUILT_BUNDLE_DIR}`);
+    cachedBundleUrl = PREBUILT_BUNDLE_DIR;
     return cachedBundleUrl;
   }
 
@@ -39,28 +71,7 @@ export async function getOrCreateBundle(): Promise<string> {
       const serveUrl = await bundle({
         entryPoint,
         // Ensure webpack handles .ttf files as assets
-        webpackOverride: (currentConfig) => {
-          return {
-            ...currentConfig,
-            resolve: {
-              ...currentConfig.resolve,
-              extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
-              extensionAlias: {
-                ".js": [".ts", ".tsx", ".js"],
-              },
-            },
-            module: {
-              ...currentConfig.module,
-              rules: [
-                ...(currentConfig.module?.rules ?? []),
-                {
-                  test: /\.(ttf|woff|woff2|eot|otf)$/i,
-                  type: "asset/resource",
-                },
-              ],
-            },
-          };
-        },
+        webpackOverride: getRemotionWebpackOverride(),
       });
       cachedBundleUrl = serveUrl;
       console.log(`[Render] Remotion bundle ready in ${Date.now() - startMs}ms`);

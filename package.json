@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "build:remotion": "node dist/src/cli/bundle.js",
     "start": "node dist/src/server/index.js",
     "render": "tsx src/cli/render.ts",
     "preview": "tsx src/cli/preview.ts",
